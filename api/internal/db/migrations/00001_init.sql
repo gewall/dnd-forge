@@ -178,7 +178,7 @@ CREATE TABLE generated_images (
   final_prompt  text NOT NULL,
   style         text NOT NULL DEFAULT '',
   aspect_ratio  text NOT NULL DEFAULT '1:1',
-  storage_key   text,                        -- objek asli di Garage
+  storage_key   text,                        -- objek asli di S3
   thumb_key     text,                        -- thumbnail WebP
   status        image_status NOT NULL DEFAULT 'PENDING',
   error_message text,

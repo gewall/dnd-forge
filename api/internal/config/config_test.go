@@ -13,7 +13,7 @@ func setValidEnv(t *testing.T) {
 	t.Setenv("INTERNAL_API_KEY", strings.Repeat("k", 32))
 	t.Setenv("JWT_PRIVATE_KEY", base64.StdEncoding.EncodeToString(make([]byte, ed25519.SeedSize)))
 	t.Setenv("ADMIN_EMAILS", " DM@Example.com ,owner@example.com")
-	t.Setenv("S3_ENDPOINT", "http://garage:3900")
+	t.Setenv("S3_ENDPOINT", "http://s3:3900")
 	t.Setenv("S3_PUBLIC_ENDPOINT", "https://s3.example.com")
 	t.Setenv("S3_BUCKET", "bucket")
 	t.Setenv("S3_ACCESS_KEY_ID", "key")

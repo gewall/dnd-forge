@@ -47,12 +47,12 @@ ganti role dari admin berlaku tanpa menunggu access token kedaluwarsa.
 ## Gambar
 
 Upload admin (`POST /v1/admin/uploads`) dikonversi ke WebP maks 1600px oleh encoder pure Go
-(`internal/imaging`, tanpa cgo) lalu disimpan privat di Garage. Response dan DTO hanya memuat URL
+(`internal/imaging`, tanpa cgo) lalu disimpan privat di S3. Response dan DTO hanya memuat URL
 stabil `PUBLIC_BASE_URL/v1/media/content/<id>.webp`, yang menjawab 302 ke URL presigned
 `s3.gewall.my.id` (berlaku `PRESIGN_TTL`). Endpoint media tidak butuh `X-Internal-Key`.
 
 Moderasi portrait: `/v1/admin/images` (URL presigned langsung, termasuk yang disembunyikan),
-`PATCH` untuk sembunyikan/tampilkan, `DELETE` menghapus file dari Garage tapi barisnya tetap ada untuk kuota dan
+`PATCH` untuk sembunyikan/tampilkan, `DELETE` menghapus file dari S3 tapi barisnya tetap ada untuk kuota dan
 statistik. Objek yang tidak dirujuk baris mana pun (lebih tua dari 24 jam) bisa dicek dan dibersihkan:
 
 ```

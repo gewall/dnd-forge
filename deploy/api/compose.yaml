@@ -11,11 +11,11 @@ services:
     ports:
       - "127.0.0.1:${APP_PORT:-8092}:8080"
     mem_limit: 256m
-    networks: [default, dbnet, garage]
+    networks: [default, dbnet, jolang]
 
 networks:
   dbnet:
     external: true # host "postgres" selalu menunjuk ke primary
-  garage:
+  jolang:
     external: true
-    name: garage_default # S3 internal: http://garage:3900
+    name: jolang_default # S3 internal: http://jolang:3900

@@ -1,4 +1,4 @@
-// Package storage talks to the S3-compatible object store (Garage).
+// Package storage talks to the S3-compatible object store.
 package storage
 
 import (
@@ -14,7 +14,7 @@ import (
 )
 
 // Config locates the bucket. Endpoint is used for uploads (inside Docker:
-// http://garage:3900); PublicEndpoint is the host browsers reach, and
+// http://jolang:3900); PublicEndpoint is the host browsers reach, and
 // presigned URLs are signed for it because SigV4 covers the Host header.
 type Config struct {
 	Endpoint        string
@@ -58,7 +58,7 @@ func newS3(cfg Config, endpoint string) *s3.Client {
 		UsePathStyle: true,
 		Credentials:  credentials.NewStaticCredentialsProvider(cfg.AccessKeyID, cfg.SecretAccessKey, ""),
 		// Only send checksums when an operation requires them; keeps the
-		// client compatible with Garage across SDK default changes.
+		// client compatible with S3-compatible servers across SDK default changes.
 		RequestChecksumCalculation: aws.RequestChecksumCalculationWhenRequired,
 		ResponseChecksumValidation: aws.ResponseChecksumValidationWhenRequired,
 	})
